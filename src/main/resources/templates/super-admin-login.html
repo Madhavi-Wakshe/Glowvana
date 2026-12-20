@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Admin Login | Glowvana</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fff1f5, #f8e1eb, #f3d6e3);
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 45px 38px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(80, 30, 55, 0.13);
+}
+
+.logo {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #a33b68;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: #34212b;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
+
+.description {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #49323d;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ead7df;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    margin-bottom: 20px;
+}
+
+input:focus {
+    border-color: #b34d78;
+    box-shadow: 0 0 0 3px rgba(179, 77, 120, 0.1);
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    border: none;
+    background: transparent;
+    color: #a33b68;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #a33b68, #d77b9e);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+}
+
+#message {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 16px;
+    color: #c0395b;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 28px;
+    color: #aaa;
+    font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">Glowvana</div>
+    <div class="subtitle">Beauty • Elegance • Excellence</div>
+
+    <h2>Super Admin Login</h2>
+
+    <p class="description">
+        Secure access to the Glowvana control panel
+    </p>
+
+    <form id="superAdminForm">
+
+        <label>Email Address</label>
+        <input type="email" id="email"
+               placeholder="Enter Super Admin email"
+               required>
+
+        <label>Password</label>
+
+        <div class="password-box">
+            <input type="password" id="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="button" class="show-btn"
+                    onclick="togglePassword()">Show</button>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Secure Login
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <div class="footer">
+        © 2026 Glowvana. All Rights Reserved.
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.querySelector(".show-btn");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.innerText = "Hide";
+    } else {
+        password.type = "password";
+        button.innerText = "Show";
+    }
+}
+
+document.getElementById("superAdminForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    message.style.color = "#c0395b";
+    message.innerText = "Verifying credentials...";
+
+    try {
+
+        const response = await fetch("/api/super-admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+
+            window.location.href = "/super-admin-dashboard";
+
+        } else {
+
+            message.innerText =
+                data.message || "Invalid Super Admin credentials.";
+
+        }
+
+    } catch (error) {
+
+        message.innerText = "Unable to connect. Please try again.";
+        console.error(error);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

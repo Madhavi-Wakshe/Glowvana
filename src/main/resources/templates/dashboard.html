@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glowvana | Beauty Redefined</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#fff8fb;color:#442033}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.topbar{background:#853858;color:white;padding:10px 5%;display:flex;justify-content:space-between;font-size:12px}
+.navbar{background:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 3px 15px #ead6e0;position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:32px;color:#b43c78;font-weight:bold}
+.logo span{display:block;font-family:Poppins;font-size:10px;letter-spacing:4px;text-align:center}
+.search{width:38%;padding:12px 20px;border:1px solid #edc9dc;border-radius:30px;outline:none;background:#fff8fb}
+.nav-icons{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+.main-layout{display:grid;grid-template-columns:1fr 250px;gap:25px;padding:25px 4%}
+.hero{min-height:300px;border-radius:18px;background:linear-gradient(90deg,rgba(255,222,235,.97),rgba(255,222,235,.15)),url('https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1600&q=85');background-size:cover;background-position:center;display:flex;align-items:center;padding:40px}
+.hero h1{font-family:'Playfair Display',serif;font-size:48px;color:#53223c;margin-bottom:15px}
+.hero p{margin-bottom:20px}
+.btn{background:#913d63;color:white;border:0;padding:12px 25px;border-radius:30px;display:inline-block}
+.section{margin-top:35px}
+.section-title{text-align:center;font-family:'Playfair Display',serif;font-size:29px;margin-bottom:22px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.category{text-align:center;cursor:pointer;background:white;padding:15px;border-radius:15px;border:1px solid #f0dce6}
+.category img{width:125px;height:125px;object-fit:cover;border-radius:50%;border:4px solid #fff0f6}
+.category h4{margin-top:10px}
+.offer{margin-top:30px;padding:25px;border-radius:18px;background:linear-gradient(110deg,#f9c8db,#fce8ef);display:flex;justify-content:space-between;align-items:center}
+.offer h2{font-family:'Playfair Display',serif;font-size:27px}
+.offer p{margin:8px 0 15px}
+.offer img{width:140px;height:110px;object-fit:cover;border-radius:15px}
+.filter-bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filter-btn{padding:9px 18px;border:1px solid #dba9c1;background:white;border-radius:25px;color:#853858}
+.filter-btn.active,.filter-btn:hover{background:#913d63;color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border:1px solid #f0dce6;border-radius:15px;overflow:hidden;text-align:center;transition:.3s;position:relative;padding-bottom:12px}
+.product img{width:100%;height:180px;object-fit:cover;background:#fceaf1}
+.product h4{font-size:13px;margin:12px 5px 5px}
+.description{font-size:11px;color:#777;padding:0 10px;min-height:35px}
+.price{color:#a43b6d;font-weight:600;margin:8px}
+.add-btn{background:#913d63;color:white;border:0;padding:9px 18px;border-radius:20px;margin:5px}
+.buy-btn{background:#e8b4cb;color:#54213b;border:0;padding:9px 18px;border-radius:20px;margin:5px}
+.heart{position:absolute;right:10px;top:10px;background:white;border:0;border-radius:50%;padding:8px;font-size:18px}
+.sidebar{display:flex;flex-direction:column;gap:22px}
+.account-card,.tracking-card{background:white;padding:22px;border-radius:17px;border:1px solid #f0dce6;box-shadow:0 4px 15px #f4e5ec}
+.account-card h3,.tracking-card h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:18px}
+.user-info{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#f4d5e3;display:grid;place-items:center;font-size:25px}
+.user-info h4{font-size:13px}
+.user-info p{font-size:10px;color:#777;word-break:break-word}
+.account-link{display:block;padding:12px 5px;border-bottom:1px solid #f5e8ef;font-size:13px}
+.logout{display:block;background:#913d63;color:white;text-align:center;padding:11px;border-radius:25px;margin-top:18px}
+.tracking-card p{font-size:12px;margin:8px 0}
+footer{background:#853858;color:white;padding:30px 5%;margin-top:25px}
+.footer-content{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer h3{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:10px}
+footer p,footer a{font-size:12px;line-height:2}
+.copyright{text-align:center;border-top:1px solid #b77a96;margin-top:22px;padding-top:15px;font-size:11px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:9999;overflow:auto;padding:30px 15px}
+.modal-content{background:white;max-width:650px;margin:auto;padding:25px;border-radius:18px}
+.modal-content input,.modal-content textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ddd;border-radius:7px}
+.modal-content button{margin:5px}
+@media(max-width:900px){
+.main-layout{grid-template-columns:1fr}
+.sidebar{display:grid;grid-template-columns:1fr 1fr}
+.products{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.navbar{flex-wrap:wrap}
+.search{width:100%;order:3}
+.hero{min-height:250px;padding:22px}
+.hero h1{font-size:35px}
+.categories{grid-template-columns:repeat(2,1fr)}
+.products{grid-template-columns:repeat(2,1fr)}
+.sidebar,.footer-content{grid-template-columns:1fr}
+.topbar{flex-direction:column;gap:5px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<span>✨ Free Shipping on Orders Above ₹499! ✨</span>
+<span>Welcome, <b th:text="${firstName} ?: 'Customer'">Customer</b> | <a href="/logout">Logout</a></span>
+</div>
+
+<nav class="navbar">
+<a href="/home" class="logo">🌸 Glowvana<span>BEAUTY REDEFINED</span></a>
+<input type="text" class="search" id="searchInput" placeholder="Search beauty products...">
+<div class="nav-icons">
+<a href="#account">👤 Profile</a>
+<a href="javascript:void(0)" onclick="openWishlist()">Wishlist</a>
+<a href="javascript:void(0)" onclick="openCart()" id="cartNavLink">Cart (0)</a>
+</div>
+</nav>
+
+<div class="main-layout">
+<main>
+<section class="hero">
+<div>
+<h1>Glow Like<br>Never Before</h1>
+<p>Discover your beauty. Celebrate your glow.</p>
+<a href="#products" class="btn">Explore Collection →</a>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Shop by Category</h2>
+<div class="categories">
+<div class="category" onclick="filterCategory('Skincare')">
+<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400"><h4>Skincare</h4>
+</div>
+<div class="category" onclick="filterCategory('Haircare')">
+<img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400"><h4>Haircare</h4>
+</div>
+<div class="category" onclick="filterCategory('Makeup')">
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400"><h4>Makeup</h4>
+</div>
+<div class="category" onclick="filterCategory('Fragrance')">
+<img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400"><h4>Fragrance</h4>
+</div>
+</div>
+</section>
+
+<section class="offer">
+<div>
+<h2>Special Beauty Offer 🎁</h2>
+<h2>20% OFF</h2>
+<p>Use Code: <b>GLOW20</b></p>
+<a href="#products" class="btn">Shop Now</a>
+</div>
+<img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400">
+</section>
+
+<section class="section" id="products">
+<h2 class="section-title" id="productHeading">Our Beauty Collection</h2>
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterCategory('All')">All</button>
+<button class="filter-btn" onclick="filterCategory('Skincare')">Skincare</button>
+<button class="filter-btn" onclick="filterCategory('Haircare')">Haircare</button>
+<button class="filter-btn" onclick="filterCategory('Makeup')">Makeup</button>
+<button class="filter-btn" onclick="filterCategory('Fragrance')">Fragrance</button>
+</div>
+<div class="products" id="productList">
+<p>Loading products...</p>
+</div>
+</section>
+</main>
+
+<aside class="sidebar" id="account">
+<div class="account-card">
+<h3>My Account</h3>
+<div class="user-info">
+<div class="avatar">👤</div>
+<div>
+<h4 th:text="${currentUser != null ? currentUser.firstName + ' ' + currentUser.lastName : 'Welcome Customer'}">Welcome Customer</h4>
+<p th:text="${currentUser != null ? currentUser.email : ''}">Customer Email</p>
+</div>
+</div>
+<a href="javascript:void(0)" onclick="openOrders()" class="account-link">📦 My Orders</a>
+<a href="javascript:void(0)" onclick="openWishlist()" class="account-link">❤️ My Wishlist</a>
+<a href="javascript:void(0)" onclick="openCart()" class="account-link">🛒 My Cart</a>
+<a href="#footer" class="account-link">❓ Help & Support</a>
+<a href="/logout" class="logout">Logout</a>
+</div>
+<div class="tracking-card">
+<h3>🚚 Track Your Order</h3>
+<p>Your order updates will appear here.</p>
+<p>Order tracking will be available after purchase.</p>
+</div>
+</aside>
+</div>
+
+<footer id="footer">
+<div class="footer-content">
+<div><h3>Glowvana.</h3><p>Your one-stop destination for beauty and self-care products.</p><p>Beauty. Confidence. Glow.</p></div>
+<div><h3>Quick Links</h3><p><a href="/home">Home</a></p><p><a href="#products">Shop</a></p><p><a href="#account">My Account</a></p></div>
+<div><h3>Customer Care</h3><p>Phone: 9821657844</p><p>Email: glowvana@gmail.com</p><p>Payment: Cash on Delivery</p></div>
+</div>
+<div class="copyright">© 2026 Glowvana Beauty. All Rights Reserved.</div>
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="modal">
+<div class="modal-content">
+<h2>Glowvana Checkout</h2>
+<form id="checkoutForm">
+<label>Full Name</label>
+<input id="customerName" required>
+<label>Phone Number</label>
+<input id="customerPhone" type="tel" pattern="[0-9]{10}" required>
+<label>Delivery Address</label>
+<textarea id="customerAddress" required></textarea>
+<h3>Payment Method</h3>
+<p>Cash on Delivery (COD)</p>
+<div id="checkoutItems"></div>
+<h3 id="checkoutTotal"></h3>
+<button type="submit" class="btn">Confirm Order</button>
+<button type="button" onclick="closeCheckout()" class="btn">Cancel</button>
+</form>
+</div>
+</div>
+
+<!-- MY ORDERS MODAL -->
+<div id="ordersModal" class="modal">
+<div class="modal-content">
+<h2>My Orders</h2>
+<div id="ordersList"></div>
+<button onclick="closeOrders()" class="btn">Close</button>
+</div>
+</div>
+
+<!-- CART MODAL -->
+<div id="cartModal" class="modal">
+<div class="modal-content">
+<h2>🛒 My Shopping Cart</h2>
+<div id="cartItems"></div>
+<h3 id="cartTotal"></h3>
+<button onclick="openCartCheckout()" class="btn">Proceed to Checkout</button>
+<button onclick="closeCart()" class="btn">Close</button>
+</div>
+</div>
+
+<!-- WISHLIST MODAL -->
+<div id="wishlistModal" class="modal">
+<div class="modal-content">
+<h2>❤️ My Wishlist</h2>
+<div id="wishlistItems"></div>
+<button onclick="closeWishlist()" class="btn">Close</button>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    let products = [];
+    let cart = JSON.parse(localStorage.getItem("glowvanaCart")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("glowvanaWishlist")) || [];
+    let checkoutProducts = [];
+    let currentCategory = "All";
+
+    function saveData() {
+        localStorage.setItem("glowvanaCart", JSON.stringify(cart));
+        localStorage.setItem("glowvanaWishlist", JSON.stringify(wishlist));
+    }
+
+    // Load products from database
+    async function loadProducts() {
+        const container = document.getElementById("productList");
+        container.innerHTML = "<p>Loading products...</p>";
+
+        try {
+            const response = await fetch("/api/products");
+
+            if (!response.ok) {
+                throw new Error("Unable to load products.");
+            }
+
+            const data = await response.json();
+
+            products = data.map(p => ({
+                id: Number(p.productId),
+                category: p.category?.categoryName || "Other",
+                name: p.productName,
+                price: Number(p.price),
+                desc: p.description || "",
+                image: p.imageUrl || "https://placehold.co/400x300/fceaf1/853858?text=Glowvana",
+                stock: Number(p.stock ?? 0)
+            }));
+
+            // Keep only cart items that match the database product
+            cart = cart
+                .filter(item => products.some(p =>
+                    p.id === Number(item.id) && p.name === item.name
+                ))
+                .map(item => {
+                    const product = products.find(p => p.id === Number(item.id));
+                    return {
+                        ...product,
+                        quantity: Number(item.quantity) > 0 ? Number(item.quantity) : 1
+                    };
+                });
+
+            saveData();
+            renderProducts(products);
+            updateCartCount();
+
+        } catch (error) {
+            console.error("Product loading error:", error);
+            container.innerHTML = "<p>Products could not be loaded. Please refresh the page.</p>";
+        }
+    }
+
+    function renderProducts(list) {
+        const container = document.getElementById("productList");
+        container.innerHTML = "";
+
+        if (!list.length) {
+            container.innerHTML = "<p>No products found.</p>";
+            return;
+        }
+
+        list.forEach(p => {
+            container.innerHTML += `
+                <div class="product">
+                    <button class="heart" onclick="toggleWishlist(${p.id})">
+                        ${wishlist.includes(p.id) ? "❤️" : "♡"}
+                    </button>
+                    <img src="${p.image}" alt="${p.name}"
+                         onerror="this.src='https://placehold.co/400x300/fceaf1/853858?text=Glowvana'">
+                    <h4>${p.name}</h4>
+                    <p class="description">${p.desc}</p>
+                    <p class="price">₹${p.price}</p>
+                    <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+                    <button class="buy-btn" onclick="buyNow(${p.id})">Buy Now</button>
+                </div>`;
+        });
+    }
+
+    function filterCategory(category) {
+        currentCategory = category;
+
+        const list = category === "All"
+            ? products
+            		: products.filter(p =>
+            	    p.category.toLowerCase().replace(/\s+/g, "") ===
+            	    category.toLowerCase().replace(/\s+/g, "")
+            	);
+        document.getElementById("productHeading").textContent =
+            category === "All" ? "Our Beauty Collection" : category + " Collection";
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.textContent.trim() === category);
+        });
+
+        renderProducts(list);
+    }
+
+    function addToCart(id) {
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        const existing = cart.find(item => item.id === id);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({ ...product, quantity: 1 });
+        }
+
+        saveData();
+        updateCartCount();
+        alert(product.name + " added to cart!");
+    }
+
+    function updateCartCount() {
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById("cartNavLink").textContent = "Cart (" + count + ")";
+    }
+
+    function toggleWishlist(id) {
+        if (wishlist.includes(id)) {
+            wishlist = wishlist.filter(item => item !== id);
+        } else {
+            wishlist.push(id);
+        }
+
+        saveData();
+
+        renderProducts(
+            currentCategory === "All"
+                ? products
+                : products.filter(p => p.category.toLowerCase() === currentCategory.toLowerCase())
+        );
+    }
+
+    function openCart() {
+        const box = document.getElementById("cartItems");
+        box.innerHTML = "";
+
+        let total = 0;
+
+        if (!cart.length) {
+            box.innerHTML = "<p>Your cart is empty.</p>";
+        }
+
+        cart.forEach(item => {
+            total += item.price * item.quantity;
+
+            box.innerHTML += `
+                <div style="padding:12px;border-bottom:1px solid #ddd">
+                    <h4>${item.name}</h4>
+                    <p>Price: ₹${item.price}</p>
+                    <p>Quantity: ${item.quantity}</p>
+                    <button onclick="changeQuantity(${item.id},-1)">−</button>
+                    <button onclick="changeQuantity(${item.id},1)">+</button>
+                    <button onclick="removeFromCart(${item.id})">Remove</button>
+                </div>`;
+        });
+
+        document.getElementById("cartTotal").textContent = "Total: ₹" + total;
+        document.getElementById("cartModal").style.display = "block";
+    }
+
+    function closeCart() {
+        document.getElementById("cartModal").style.display = "none";
+    }
+
+    function changeQuantity(id, change) {
+        const item = cart.find(p => p.id === id);
+        if (!item) return;
+
+        item.quantity += change;
+
+        if (item.quantity <= 0) {
+            cart = cart.filter(p => p.id !== id);
+        }
+
+        saveData();
+        updateCartCount();
+        openCart();
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(p => p.id !== id);
+        saveData();
+        updateCartCount();
+        openCart();
+    }
+
+    function openWishlist() {
+        const box = document.getElementById("wishlistItems");
+        box.innerHTML = "";
+
+        if (!wishlist.length) {
+            box.innerHTML = "<p>Your wishlist is empty.</p>";
+        }
+
+        wishlist.forEach(id => {
+            const p = products.find(item => item.id === id);
+
+            if (p) {
+                box.innerHTML += `
+                    <div style="padding:12px;border-bottom:1px solid #ddd">
+                        <h4>${p.name}</h4>
+                        <p>Price: ₹${p.price}</p>
+                        <button onclick="addToCart(${p.id})">Add to Cart</button>
+                        <button onclick="toggleWishlist(${p.id});openWishlist()">Remove</button>
+                    </div>`;
+            }
+        });
+
+        document.getElementById("wishlistModal").style.display = "block";
+    }
+
+    function closeWishlist() {
+        document.getElementById("wishlistModal").style.display = "none";
+    }
+
+    function buyNow(id) {
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        checkoutProducts = [{ ...product, quantity: 1 }];
+        showCheckout();
+    }
+
+    function openCartCheckout() {
+        if (!cart.length) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        checkoutProducts = cart.map(item => ({ ...item }));
+        closeCart();
+        showCheckout();
+    }
+
+    function showCheckout() {
+        let total = 0;
+
+        document.getElementById("checkoutItems").innerHTML =
+            checkoutProducts.map(item => {
+                total += item.price * item.quantity;
+                return `<p>${item.name} × ${item.quantity} — ₹${item.price * item.quantity}</p>`;
+            }).join("");
+
+        document.getElementById("checkoutTotal").textContent = "Total Amount: ₹" + total;
+        document.getElementById("checkoutModal").style.display = "block";
+    }
+
+    function closeCheckout() {
+        document.getElementById("checkoutModal").style.display = "none";
+    }
+
+    // Place order in MySQL
+    document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        if (!checkoutProducts.length) {
+            alert("Your cart is empty.");
+            return;
+        }
+
+        const total = checkoutProducts.reduce(
+            (sum, item) => sum + item.price * item.quantity, 0
+        );
+
+        const order = {
+            totalAmount: total,
+            orderStatus: "Pending",
+            shippingAddress: document.getElementById("customerAddress").value,
+            items: checkoutProducts.map(item => ({
+                product: { productId: item.id },
+                quantity: item.quantity
+            }))
+        };
+
+        const submitButton = this.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+
+        try {
+            const response = await fetch("/api/orders", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(order)
+            });
+
+            if (response.status === 401) {
+                alert("Please login again before placing your order.");
+                return;
+            }
+
+            if (!response.ok) {
+                const message = await response.text();
+                throw new Error(message || "Order could not be saved.");
+            }
+
+            const savedOrder = await response.json();
+
+            const purchasedIds = checkoutProducts.map(item => item.id);
+            cart = cart.filter(item => !purchasedIds.includes(item.id));
+
+            saveData();
+            updateCartCount();
+
+            checkoutProducts = [];
+            closeCheckout();
+            this.reset();
+
+            alert("Order placed successfully! Order ID: " + savedOrder.orderId);
+
+        } catch (error) {
+            console.error(error);
+            alert("Order failed: " + error.message);
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+
+    // Show logged-in customer's orders
+    async function openOrders() {
+        const box = document.getElementById("ordersList");
+
+        box.innerHTML = "<p>Loading your orders...</p>";
+        document.getElementById("ordersModal").style.display = "block";
+
+        try {
+            const response = await fetch("/api/orders", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            if (response.status === 401) {
+                box.innerHTML = "<p>Please login first.</p>";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to load orders.");
+            }
+
+            const orders = await response.json();
+            box.innerHTML = "";
+
+            if (!Array.isArray(orders) || orders.length === 0) {
+                box.innerHTML = "<p>No orders placed yet.</p>";
+                return;
+            }
+
+            orders.slice().reverse().forEach(order => {
+                const itemsHtml = (order.items || []).map(item => `
+                    <div style="padding:8px 0;border-bottom:1px solid #eee">
+                        <strong>${item.product?.productName || "Product"}</strong>
+                        <p>Quantity: ${item.quantity}</p>
+                        <p>Unit Price: ₹${item.price}</p>
+                        <p>Subtotal: ₹${Number(item.price) * Number(item.quantity)}</p>
+                    </div>
+                `).join("");
+
+                box.innerHTML += `
+                    <div style="padding:15px;border:1px solid #eee;margin:12px 0;border-radius:10px">
+                        <h3>Order ID: ${order.orderId}</h3>
+                        <p>Date: ${order.createdAt || "Not available"}</p>
+                        <p>Status: ${order.orderStatus || "Pending"}</p>
+                        <p>Total: ₹${order.totalAmount}</p>
+                        <p>Shipping Address: ${order.shippingAddress || ""}</p>
+                        <h4 style="margin-top:12px">Products:</h4>
+                        ${itemsHtml || "<p>No product details available for this order.</p>"}
+                    </div>`;
+            });
+
+        } catch (error) {
+            console.error("Orders error:", error);
+            box.innerHTML = "<p>Error loading orders. Please try again.</p>";
+        }
+    }
+
+    function closeOrders() {
+        document.getElementById("ordersModal").style.display = "none";
+    }
+
+    // Search products
+    document.getElementById("searchInput").addEventListener("input", function() {
+        const query = this.value.toLowerCase();
+
+        renderProducts(products.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.category.toLowerCase().includes(query)
+        ));
+    });
+
+    // Make functions available to HTML buttons
+    window.filterCategory = filterCategory;
+    window.addToCart = addToCart;
+    window.toggleWishlist = toggleWishlist;
+    window.openCart = openCart;
+    window.closeCart = closeCart;
+    window.changeQuantity = changeQuantity;
+    window.removeFromCart = removeFromCart;
+    window.openWishlist = openWishlist;
+    window.closeWishlist = closeWishlist;
+    window.buyNow = buyNow;
+    window.openCartCheckout = openCartCheckout;
+    window.closeCheckout = closeCheckout;
+    window.openOrders = openOrders;
+    window.closeOrders = closeOrders;
+
+    loadProducts();
+});
+</script>
+
+</body>
+</html>
